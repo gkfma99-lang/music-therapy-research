@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="출처가 확인된 국내외 최신 음악치료 논문과 자폐·발달장애 관련 기사를 한국어로 정리한 사이트입니다. 매일 오전 8시 30분에 자동으로 업데이트됩니다.">
+<meta property="og:title" content="음악치료 연구·뉴스">
+<meta property="og:description" content="출처가 확인된 국내외 최신 음악치료 논문과 자폐·발달장애 관련 기사를 한국어로 정리했습니다.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#171236">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%B5%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<title>음악치료 연구·뉴스</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #EEF0F3;
+    --fill-strong: #E4E7EC;
+    --text: #111214;
+    --quiet: #5C616B;
+    --faint: #8C929C;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --blue: #2563EB;
+    --blue-soft: #EBF2FF;
+    --green: #15803D;
+    --green-soft: #E9F7EF;
+    --amber: #B45309;
+    --amber-soft: #FEF3C7;
+    --red: #B91C1C;
+    --sheet-shadow: 0 8px 32px rgb(0 0 0 / .16);
+    --radius-card: 20px;
+    --radius-inner: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .08);
+      --fill-strong: rgb(255 255 255 / .14);
+      --text: #F4F5F7;
+      --quiet: #B2B7C2;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --blue: #93B4FF;
+      --blue-soft: rgb(59 130 246 / .18);
+      --green: #7CE0A0;
+      --green-soft: rgb(34 197 94 / .16);
+      --amber: #FCD34D;
+      --amber-soft: rgb(245 158 11 / .16);
+      --red: #FCA5A5;
+      --sheet-shadow: 0 12px 40px rgb(0 0 0 / .5);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .app {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Icons */
+  .glyph {
+    width: 18px;
+    height: 18px;
+    display: inline-block;
+    vertical-align: middle;
+    flex-shrink: 0;
+    color: currentColor;
+  }
+
+  /* Hero card on a dark violet-blue gradient (standalone web) */
+  .hero {
+    position: relative;
+    background:
+      radial-gradient(900px 420px at 100% -10%, rgb(124 92 255 / .58), transparent 62%),
+      radial-gradient(720px 380px at -8% 110%, rgb(56 132 255 / .46), transparent 62%),
+      radial-gradient(520px 320px at 68% 118%, rgb(236 72 153 / .20), transparent 70%),
+      linear-gradient(135deg, #171236 0%, #211a5c 48%, #0d1b4a 100%);
+    color: #FFFFFF;
+    border-radius: var(--radius-card);
+    padding: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .hero-title {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    color: #FFFFFF;
+  }
+  .hero-sub {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: rgb(255 255 255 / .78);
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .stat {
+    background: rgb(255 255 255 / .12);
+    border-radius: var(--radius-inner);
+    padding: 10px 8px;
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #FFFFFF;
+  }
+  .stat-label {
+    margin-top: 3px;
+    font-size: 11px;
+    color: rgb(255 255 255 / .76);
+  }
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .hero-meta {
+    font-size: 12px;
+    color: rgb(255 255 255 / .74);
+  }
+  .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: #111214;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 120ms ease-out;
+  }
+  .hero-btn:active { transform: scale(.97); }
+  .hero-btn-static { cursor: default; }
+  .hero-btn-static:active { transform: none; }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  .search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .search-wrap .glyph {
+    position: absolute;
+    left: 14px;
+    color: var(--quiet);
+    pointer-events: none;
+  }
+  .search-input {
+    width: 100%;
+    min-height: 46px;
+    padding: 0 42px 0 42px;
+    border: none;
+    border-radius: var(--radius-inner);
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    appearance: none;
+    transition: box-shadow 120ms ease-out;
+  }
+  .search-input::placeholder { color: var(--faint); }
+  .search-input:focus {
+    box-shadow: 0 0 0 2px var(--key);
+  }
+  .search-clear {
+    position: absolute;
+    right: 4px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    color: var(--quiet);
+    border-radius: 999px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .search-clear.visible { display: flex; }
+
+  .strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    min-width: 0;
+    padding: 2px 0;
+  }
+  .strip::-webkit-scrollbar { display: none; }
+
+  .pill {
+    flex-shrink: 0;
+    min-height: 40px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+  }
+  .pill:active { transform: scale(.97); }
+  .pill.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .pill.tag {
+    min-height: 36px;
+    padding: 0 12px;
+    background: var(--fill);
+    color: var(--quiet);
+    font-weight: 500;
+    font-size: 13px;
+  }
+  .pill.tag.active {
+    background: var(--key);
+    color: var(--on-key);
+    font-weight: 600;
+  }
+
+  /* Grid of items */
+  .result-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4px;
+    font-size: 13px;
+    color: var(--quiet);
+  }
+  .list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    min-width: 0;
+  }
+  @media (min-width: 720px) {
+    .list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    cursor: pointer;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+    text-align: left;
+    border: none;
+    color: inherit;
+    font-family: inherit;
+    width: 100%;
+    min-width: 0;
+  }
+  .card:active { transform: scale(.985); }
+  .card.is-read { opacity: .78; }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .meta-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .badge-intl { background: var(--blue-soft); color: var(--blue); }
+  .badge-dom { background: var(--green-soft); color: var(--green); }
+  .badge-news { background: var(--amber-soft); color: var(--amber); }
+
+  .card-date {
+    font-size: 12px;
+    color: var(--quiet);
+  }
+  .read-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    display: inline-block;
+  }
+
+  .save-btn {
+    width: 40px;
+    height: 40px;
+    margin: -8px -8px -8px 0;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--quiet);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 120ms ease-out;
+  }
+  .save-btn:active { transform: scale(.9); }
+  .save-btn.saved { color: var(--amber); }
+
+  .card-title {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--text);
+    text-wrap: balance;
+  }
+  .card-source {
+    font-size: 12px;
+    color: var(--quiet);
+    line-height: 1.4;
+  }
+  .card-summary {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .card-foot {
+    margin-top: auto;
+    padding-top: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .mini-tag {
+    font-size: 11px;
+    color: var(--quiet);
+    background: var(--fill);
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .note-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: var(--quiet);
+  }
+
+  .empty {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 36px 20px;
+    text-align: center;
+    color: var(--quiet);
+    font-size: 14px;
+    line-height: 1.5;
+    grid-column: 1 / -1;
+  }
+
+  /* Sheet modal */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgb(0 0 0 / .45);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 50;
+    padding: 0;
+  }
+  .backdrop.open { display: flex; }
+  @media (min-width: 720px) {
+    .backdrop { align-items: center; padding: 24px; }
+  }
+  .sheet {
+    width: 100%;
+    max-width: 640px;
+    max-height: 90vh;
+    background: var(--card);
+    border-radius: 24px 24px 0 0;
+    box-shadow: var(--sheet-shadow);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  @media (min-width: 720px) {
+    .sheet { border-radius: 24px; max-height: 85vh; }
+  }
+  .sheet-head {
+    padding: 16px 20px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .sheet-close {
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .sheet-close:active { transform: scale(.94); }
+  .sheet-body {
+    padding: 0 20px calc(24px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .sheet-title {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.35;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-wrap: balance;
+  }
+  .sheet-orig {
+    margin: -8px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--quiet);
+  }
+  .info-block {
+    background: var(--fill);
+    border-radius: var(--radius-inner);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .info-row {
+    display: flex;
+    gap: 10px;
+  }
+  .info-label {
+    color: var(--quiet);
+    min-width: 56px;
+    flex-shrink: 0;
+  }
+  .info-val {
+    color: var(--text);
+    min-width: 0;
+  }
+  .sec-title {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--quiet);
+  }
+  .sec-text {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text);
+  }
+  .sec-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text);
+  }
+  .sec-list li + li { margin-top: 6px; }
+
+  .memo-area {
+    width: 100%;
+    min-height: 84px;
+    padding: 12px;
+    border: none;
+    border-radius: var(--radius-inner);
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    resize: vertical;
+    outline: none;
+  }
+  .memo-area:focus {
+    box-shadow: 0 0 0 2px var(--key);
+  }
+  .memo-hint {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--quiet);
+  }
+
+  .sheet-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    flex: 1 1 auto;
+    min-height: 46px;
+    padding: 0 14px;
+    border: none;
+    border-radius: var(--radius-inner);
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-primary {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .btn.active-state {
+    background: var(--green-soft);
+    color: var(--green);
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 6px;
+    padding: 16px 4px 0;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--quiet);
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <h1 class="hero-title">음악치료 연구·뉴스</h1>
+        <p class="hero-sub">출처 확인된 국내외 최신 논문과 자폐·발달장애 기사를 한국어로 정리해 두었어요.</p>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num" id="stat-intl">0</div>
+        <div class="stat-label">해외 논문</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="stat-dom">0</div>
+        <div class="stat-label">국내 연구</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="stat-news">0</div>
+        <div class="stat-label">관련 기사</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="stat-saved">0</div>
+        <div class="stat-label">저장함</div>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <span class="hero-meta">업데이트 2026.12.31 · 총 <span id="totalCount">14</span>건 수록</span>
+      <span class="hero-btn hero-btn-static" title="매일 오전 8시 30분(한국시간)에 자동으로 업데이트됩니다">
+        <svg class="glyph" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+        매일 08:30 자동 업데이트
+      </span>
+    </div>
+  </header>
+
+  <section class="controls">
+    <div class="search-wrap">
+      <svg class="glyph" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="searchInput" class="search-input" type="search" placeholder="제목, 저자, 학술지, 키워드 검색">
+      <button id="searchClear" class="search-clear" type="button" aria-label="검색어 지우기">
+        <svg class="glyph" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="strip" role="tablist" aria-label="분류">
+      <button class="pill active" data-cat="all" type="button">전체</button>
+      <button class="pill" data-cat="intl" type="button">해외 논문</button>
+      <button class="pill" data-cat="dom" type="button">국내 연구</button>
+      <button class="pill" data-cat="news" type="button">자폐·장애 기사</button>
+      <button class="pill" data-cat="saved" type="button">
+        <svg class="glyph" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:15px;height:15px"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+        저장함
+      </button>
+    </div>
+
+    <div class="strip" id="tagStrip" aria-label="주제 태그">
+      <button class="pill tag active" data-tag="all" type="button">모든 주제</button>
+      <button class="pill tag" data-tag="자폐(ASD)" type="button">자폐(ASD)</button>
+      <button class="pill tag" data-tag="감각처리" type="button">감각처리</button>
+      <button class="pill tag" data-tag="언어·사회성" type="button">언어·사회성</button>
+      <button class="pill tag" data-tag="정서·수면" type="button">정서·수면</button>
+      <button class="pill tag" data-tag="주의력·임상" type="button">주의력·임상</button>
+      <button class="pill tag" data-tag="메타분석·고찰" type="button">메타분석·고찰</button>
+      <button class="pill tag" data-tag="정책·복지" type="button">정책·복지</button>
+    </div>
+  </section>
+
+  <div class="result-bar">
+    <span id="resultCount">14건 표시 중</span>
+    <span id="readProgress">읽음 0 / 14</span>
+  </div>
+  <noscript>
+    <div class="empty">이 사이트는 목록 표시와 검색에 JavaScript를 사용해요. 브라우저에서 JavaScript를 켜고 새로고침해 주세요.</div>
+  </noscript>
+
+  <main class="list" id="cardList"></main>
+
+  <footer class="footer">
+    모든 항목은 실제 발행된 학술지(DOI)·언론 보도 원문과 초록을 기준으로 정리했어요.<br>
+    원문에서 확인되지 않은 수치는 적지 않았으며, 각 카드의 ‘원문·출처 열기’에서 바로 검증할 수 있어요.<br>
+    매일 오전 8시 30분(한국시간)에 새 논문·기사를 찾아 자동으로 업데이트돼요.
+  </footer>
+</div>
+
+<!-- Detail sheet -->
+<div class="backdrop" id="backdrop" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <div class="meta-left" id="sheetBadges"></div>
+      <button class="sheet-close" id="sheetClose" type="button" aria-label="닫기">
+        <svg class="glyph" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<script>
+const ITEMS = [
+  {
+    id: "intl-isenstein-2026",
+    category: "intl",
+    date: "2026-12-22",
+    titleKo: "자폐 성인의 비전형적 체성감각 적응: 고밀도 뇌파(EEG) 매핑 연구",
+    titleOrig: "Atypical Somatosensory Adaptation in Adults on the Autism Spectrum: A High-Density Electrophysiological (EEG) Mapping Study",
+    authors: "Emily L. Isenstein, Eve R. Lang, Edward G. Freedman, John J. Foxe",
+    source: "Autism Research (PMC12803284)",
+    design: "고밀도 뇌파(EEG) 실험 (성인 50명: 자폐 25 · 비자폐 25)",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12803284/",
+    doi: "10.1002/aur.70383",
+    tags: ["자폐(ASD)", "감각처리"],
+    summary: "반복 촉각 자극 시 초기 자극 인식파(N1)는 자폐군과 비자폐군 차이가 없었으나, 상위 주의·맥락 처리파(P2)는 자폐군에서 전반적으로 크게 나타났고 특히 휴지 간격 뒤 첫 자극에 대한 재민감화가 강했습니다.",
+    points: [
+      "4번의 짧은 진동 자극을 500ms 간격으로 주고 4,000ms 휴지 후 반복했습니다.",
+      "자폐군은 연속 자극 내 ‘적응(줄어듦)’ 자체가 무너졌다기보다, 휴지 간격 이후 첫 자극에서 반응이 다시 크게 튀는 ‘재민감화(re-sensitization)’가 높게 나타났습니다.",
+      "감각 과민과 지각적 부담이 단순 반복 실패보다 짧은 불응기·재민감화와 관련될 수 있음을 시사합니다."
+    ],
+    clinical: "악기·촉각 도구를 번갈아 쓰거나 침묵 뒤 갑자기 시작할 때 첫 자극이 크게 다가올 수 있어요. 자극 간 휴지 뒤엔 예고 신호나 작은 강도로 부드럽게 여는 도입이 도움이 됩니다.",
+    limit: "주로 독립적·구두 소통이 가능한 성인 표본이라 중증 지원 필요 아동에게 그대로 일반화하기엔 한계가 있습니다."
+  },
+  {
+    id: "intl-tribuddharatana-2026",
+    category: "intl",
+    date: "2026-12-15",
+    titleKo: "미취학 자폐 아동 불면증에 대한 맞춤형 음악 기반 중재: 예비 무작위 대조시험(RCT)",
+    titleOrig: "Preliminary Effects of a Personalized Music-Based Intervention for Insomnia in Preschool Children with Autism Spectrum Disorder: A Pilot Randomized Controlled Trial",
+    authors: "Kant Tribuddharatana 외 4인",
+    source: "Frontiers in Psychology, Vol. 17",
+    design: "단일기관 예비 RCT (만 2~6세 자폐 아동 25명: 중재 11 · 대조 14)",
+    url: "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1868104/abstract",
+    doi: "10.3389/fpsyg.2026.1868104",
+    tags: ["자폐(ASD)", "정서·수면"],
+    summary: "치료사가 설계한 맞춤형 자장가 녹음을 보호자가 2개월간 매일 밤 들려주었을 때, 일차 지표인 전체 불면 심각도는 유의한 군 간 차이가 없었으나 이차 지표인 ‘장시간 각성’은 유의하게 감소했습니다.",
+    points: [
+      "행동중재 + 맞춤형 자장가군과 행동중재 단독군을 비교했습니다.",
+      "전체 불면 심각도 및 일주기 리듬 하위척도는 수치상 더 크게 감소했으나 통계적 유의성엔 도달하지 않았습니다.",
+      "중간에 깨서 오래 못 잠드는 ‘장시간 각성(prolonged awakenings)’에서만 통계적으로 유의한 감소가 관찰되었습니다."
+    ],
+    clinical: "가정 연계 자료로 맞춤형 취침 자장가 플레이리스트를 제공할 때 ‘전체 수면 개선’이라 단정하기보다, 밤중 각성 시간 완화를 돕는 보조 수단으로 보호자와 기대치를 맞추는 게 좋아요.",
+    limit: "소규모(25명) 오픈라벨 예비 연구라 대규모 확증 RCT가 추가로 필요합니다."
+  },
+  {
+    id: "intl-zhang-cohen-2026",
+    category: "intl",
+    date: "2026-12-15",
+    titleKo: "무발화 자폐 아동을 위한 작곡 기반 음악교육 사례연구",
+    titleOrig: "Music education for non-speaking autistic children",
+    authors: "Zimiao Zhang, David Cohen, Philippe Lalitte, Catherine Saint-Georges",
+    source: "International Journal of Developmental Disabilities",
+    design: "질적 현장 심층 사례연구 (만 7세 무발화 자폐 여아)",
+    url: "https://www.tandfonline.com/doi/full/10.1080/20473869.2026.2768285",
+    doi: "10.1080/20473869.2026.2768285",
+    tags: ["자폐(ASD)", "언어·사회성"],
+    summary: "즉흥연주 중심의 기존 접근과 달리, 아동의 의사소통 프로파일에 맞춰 음악 구조를 의도적으로 작곡해 제공한 결과 초기 발성·발성 놀이·눈맞춤·차례 지키기 등 전언어적 소통 행동이 출현했습니다.",
+    points: [
+      "공동주의, 리듬, 균형, 동시성, 모방, 소리 산출 등 상호작용 요소를 중심으로 수업을 체계적으로 관찰·분석했습니다.",
+      "단순 배경음악이 아니라 아동의 반응에 맞춰 설계된 구조적 악곡이 소통 기회를 여는 교육적 도구로 작동함을 제안했습니다."
+    ],
+    clinical: "무발화 내담자에겐 즉흥뿐 아니라 예측 가능한 짧은 프레이즈·쉼표가 있는 맞춤형 ‘작곡 곡’을 만들어 발성 차례와 눈맞춤 타이밍을 유도해 볼 수 있어요.",
+    limit: "단일 아동 사례연구이므로 일반화할 수 없으며 언어치료사·특수교사·가족 간 다학제 후속 연구가 필요합니다."
+  },
+  {
+    id: "intl-zhang-li-2026",
+    category: "intl",
+    date: "2026-11-23",
+    titleKo: "음악·리듬 중재가 자폐 아동의 사회적 의사소통 능력에 미치는 영향",
+    titleOrig: "Effects of music and rhythm intervention on social communication ability in children with autism spectrum disorder",
+    authors: "Ying Zhang (한세대 음악대학원), Honghe Li (교신)",
+    source: "Frontiers in Public Health",
+    design: "후향적 코호트·성향점수매칭 (64명: 중재 32 · 대조 32, 12주)",
+    url: "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.1951286/full",
+    doi: "10.3389/fpubh.2026.1951286",
+    tags: ["자폐(ASD)", "언어·사회성", "정서·수면"],
+    summary: "12주 3단계 리듬 중재(기초 리듬→1:1 상호작용→집단 협력)를 받은 그룹은 대조군보다 사회적 의사소통(SCQ)이 크게 개선(g = 0.75)됐고, ‘사회적 주도성 → 정서조절’ 경로가 전체 관련성의 13.81%를 매개했습니다.",
+    points: [
+      "주 3회 40분씩 매뉴얼화된 3단계 점진 프로그램을 시행해 기저·종료·1개월 추적평가를 분석했습니다.",
+      "사회적 주도성과 정서조절이 모두 유의하게 향상됐으며, 간접 매개 효과는 전체의 42.27%였습니다.",
+      "종료(T1)와 1개월 추적(T2) 사이에 유의한 저하가 없어 단기 유지 경향을 보였습니다."
+    ],
+    clinical: "회기 기록지에 ‘아동이 먼저 리듬·악기를 시작한 횟수(사회적 주도성)’와 그 뒤 ‘흥분·긴장 가라앉힘(정서조절)’을 짝지어 관찰하면 임상 변화가 선명하게 보여요.",
+    limit: "무작위 배정이 아닌 후향적 의무기록 분석이라 인과관계로 단정할 수 없고, 성인 관심 증가 등 혼란변수를 완전히 배제하긴 어렵습니다."
+  },
+  {
+    id: "intl-kasuya-2026",
+    category: "intl",
+    date: "2026-10-30",
+    titleKo: "자폐 아동의 주의력 기능 향상을 위한 음악치료 파일럿·실행가능성 연구",
+    titleOrig: "A pilot and feasibility study of music therapy for attentional functioning in children with autism spectrum disorder",
+    authors: "Yuka Kasuya, Motomi Toichi, Sayaka Yoshimura",
+    source: "Child and Adolescent Psychiatry and Mental Health",
+    design: "단일 회기 파일럿·실행가능성 연구 (만 6~9세 자폐 아동 20명)",
+    url: "https://doi.org/10.1186/s13034-026-01192-4",
+    doi: "10.1186/s13034-026-01192-4",
+    tags: ["자폐(ASD)", "주의력·임상"],
+    summary: "치료사와의 상호작용 악기 활동을 포함한 30분 단일 회기를 20명 전원이 부작용 없이 마쳤으며, 직후 평가에서 선택적 주의(p = 0.004)와 주의 전환(p = 0.039)의 개선 경향이 확인되었습니다.",
+    points: [
+      "아동 일상 주의력 검사(TEA-Ch) 4개 하위검사를 사전·사후 실시했고, 15명(75%)이 양 시점을 모두 완료했습니다.",
+      "지속 주의·분할 주의에서는 뚜렷한 변화가 관찰되지 않았습니다.",
+      "NIRS 측정 장비 착용 시 3명(15%)이 일시적 불편감을 보고했습니다."
+    ],
+    clinical: "본 활동 전 짧은 상호작용 악기 워밍업이 ‘선택적 주의’를 깨우는 데 유용할 수 있어요. 다만 지속 주의 향상은 단일 회기로 부족하므로 장기 계획이 필요합니다.",
+    limit: "대조군 없는 단일 회기 탐색 연구이며, 보정 민감도 분석에서 주의 전환 신뢰구간이 0을 포함했습니다."
+  },
+  {
+    id: "intl-lu-2026",
+    category: "intl",
+    date: "2026-10-09",
+    titleKo: "자폐 아동을 위한 음악치료·음악 기반 지원: 신경다양성 관점 체계적 문헌고찰·메타분석",
+    titleOrig: "Music therapy and music-based support for autistic children: a neurodiversity-informed systematic review and meta-analysis",
+    authors: "Shanshan Lu, Huimin Feng, Zhidan Wang",
+    source: "Frontiers in Psychiatry (Sec. Autism)",
+    design: "체계적 문헌고찰·메타분석 (33개 독립 연구, 1,880명)",
+    url: "https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2026.1806096/full",
+    doi: "10.3389/fpsyt.2026.1806096",
+    tags: ["자폐(ASD)", "메타분석·고찰", "언어·사회성"],
+    summary: "신경다양성 틀로 33개 연구(1,880명)를 종합한 결과, 사회적 의사소통·상호작용(g = 0.64), 언어(g = 0.32), 자폐 관련 척도(g = 1.23)에서 유의한 평균 효과를 확인했습니다.",
+    points: [
+      "재현 가능한 무작위화 연구만 추린 일차 근거층에서도 사회적 의사소통 효과(g = 0.57)는 유의하게 유지됐습니다.",
+      "반면 적응 기능과 삶의 질(well-being) 추정치는 통계적으로 유의하지 않았습니다.",
+      "중재 기간(월당 β = -0.034)이나 부모 참여 여부에 따른 조절 효과는 유의하지 않았습니다."
+    ],
+    clinical: "증상 점수 감소를 넘어 ‘아동의 선호·참여·관계·자율성’을 치료 목표로 함께 기록하는 신경다양성 관점의 근거로 활용하기 좋아요.",
+    limit: "포함 연구들의 프로토콜과 측정 도구가 이질적이며, 기존 연구 상당수가 삶의 질 대신 자폐 증상 체크리스트에 의존했습니다."
+  },
+  {
+    id: "intl-song-2026",
+    category: "intl",
+    date: "2026-09-29",
+    titleKo: "자폐 청소년의 사회성 향상을 위한 즉흥 음악치료: 무작위 대조시험(RCT)",
+    titleOrig: "Improvisational music therapy for improving social skills in autistic adolescents: A randomized controlled trial",
+    authors: "Zijia Song, Beini Song",
+    source: "The Arts in Psychotherapy",
+    design: "RCT (12주, 주 2회 45분 개별 세션 총 24회)",
+    url: "https://doi.org/10.1016/j.aip.2026.102554",
+    doi: "10.1016/j.aip.2026.102554",
+    tags: ["자폐(ASD)", "언어·사회성"],
+    summary: "자폐 청소년 대상 12주 개별 즉흥 음악치료는 일반 지원 대비 교사가 평가한 사회성(SSIS) 점수 향상과 문제행동 하위척도 감소에서 더 큰 단기 변화를 보였습니다.",
+    points: [
+      "교사 보고형 SSIS 자폐 스펙트럼 척도를 표준화 결과 지표로 사용했습니다.",
+      "기저 점수·연령·성별을 보정한 민감도 분석에서도 단기 긍정 방향을 확인했습니다."
+    ],
+    clinical: "청소년기 내담자와의 개별 즉흥연주가 학교 현장에서 보이는 문제행동 감소와 또래·교사 상호작용에 단기적으로 이어질 수 있음을 뒷받침합니다.",
+    limit: "단일기관 표본의 단기 효과만 입증해 장기 지속 효과나 다른 적극적 치료법 대비 우월성은 확정되지 않았습니다."
+  },
+  {
+    id: "dom-kim-2026",
+    category: "dom",
+    date: "2026-10-01",
+    titleKo: "자폐스펙트럼장애 내담자의 음악 참여 단계에 따른 노도프-로빈스 음악치료사의 경험: Music Engagement Scale을 중심으로",
+    titleOrig: "",
+    authors: "김지현, 김동민",
+    source: "한국음악치료학회지(KJMT), 28(2), 29–57 (KCI 등재)",
+    design: "합의적 질적 연구 (노도프-로빈스 음악치료사 8인 심층 면담)",
+    url: "https://doi.org/10.21330/kjmt.2026.28.2.29",
+    doi: "10.21330/kjmt.2026.28.2.29",
+    tags: ["자폐(ASD)", "주의력·임상"],
+    summary: "Music Engagement Scale(MES)의 4개 범주·10단계를 토대로 치료사 8인의 경험을 분석해 총 39개 범주를 도출했으며, 주의→능동적→상호적→호혜적 음악 만들기의 관계·정서 통합 특성을 정리했습니다.",
+    points: [
+      "‘주의’ 영역: 음악과 무관한 상동 행동과 정서적 불안정을 주로 경험했습니다.",
+      "‘능동적 음악 만들기’: 악기 소리 자발적 탐색 및 비예측적 음악 행동이 나타났습니다.",
+      "‘상호적 음악 만들기’: 치료사 음악 요소에 대한 지속적 모방이 관찰됐습니다.",
+      "‘호혜적 음악 만들기’: 동등한 공동 창작 속에서 내담자의 자유로운 음악 표현이 나타났습니다."
+    ],
+    clinical: "내담자가 지금 MES 어느 단계인지 파악하면 무리한 목표를 낮추고 ‘자발적 탐색 → 지속적 모방 → 공동 창작’에 맞는 단계별 목표를 잡기 쉬워져요.",
+    limit: "치료사 관점의 질적 면담 연구로 내담자 행동의 정량적 변화율이나 장기 효과는 다루지 않았습니다."
+  },
+  {
+    id: "dom-li-2026",
+    category: "dom",
+    date: "2026-11-04",
+    titleKo: "자폐 아동 음악치료에서 사회적 의사소통으로 이어지는 매개 경로로서의 정서조절: 주제범위 문헌고찰",
+    titleOrig: "Emotion regulation as a candidate mechanistic pathway from music therapy to social communication in children with autism spectrum disorder: a scoping review",
+    authors: "Jiabo Li (한세대학교 교신저자)",
+    source: "Current Psychology",
+    design: "주제범위 문헌고찰 (Scoping Review)",
+    url: "https://doi.org/10.1007/s12144-026-10267-6",
+    doi: "10.1007/s12144-026-10267-6",
+    tags: ["자폐(ASD)", "메타분석·고찰", "정서·수면"],
+    summary: "음악치료가 자폐 아동의 사회적 의사소통을 높이는 핵심 작용 기제로 ‘정서조절(emotion regulation)’을 후보 매개 경로로 제안하며 기존 문헌을 정리한 국내 대학(한세대) 교신 연구입니다.",
+    points: [
+      "음악치료와 사회적 의사소통 사이의 연결고리를 정서조절 관점에서 구조화했습니다.",
+      "같은 시기 발표된 Zhang & Li (2026) 코호트 연구와 함께 보면 임상 설계의 이론적 틀을 잡기 좋습니다."
+    ],
+    clinical: "상호작용이 안 열릴 때 ‘왜 말을 안 하지?’보다 ‘지금 정서·각성 조절이 먼저 필요한가?’를 점검하는 근거로 활용할 수 있어요.",
+    limit: "공개 검색에서 초록 전문이 제한되어 있어 세부 포함 문헌 수는 DOI 원문에서 확인이 필요합니다."
+  },
+  {
+    id: "dom-kim-yeojin-2026",
+    category: "dom",
+    date: "2026-10-01",
+    titleKo: "AI 음악 생성 프로그램을 활용한 노래 창작 경험이 느린 학습자 청소년의 자기효능감과 주관적 안녕감에 미치는 영향",
+    titleOrig: "",
+    authors: "김여진",
+    source: "한국음악치료학회지(KJMT), 28(2), 1–28 (KCI 등재)",
+    design: "국내 학술지 논문 (KCI 최신호 수록)",
+    url: "https://www.kci.go.kr/kciportal/po/search/poSereArtiList.kci?sereId=002207",
+    doi: "",
+    tags: ["정서·수면", "주의력·임상"],
+    summary: "2026년 10월 발간된 한국음악치료학회지 최신호(28권 2호) 수록 논문으로, AI 음악 생성 도구를 활용한 노래 창작이 느린 학습자 청소년의 자기효능감·주관적 안녕감에 미치는 영향을 다뤘습니다.",
+    points: [
+      "디지털·AI 음악 도구를 실제 국내 음악치료 현장에 접목한 최신 주제입니다.",
+      "세부 표본 수·통계 결과·중재 회기는 KCI 원문 초록에서 확인해 주세요."
+    ],
+    clinical: "악기 연주에 부담을 느끼는 청소년·느린 학습자에게 가사 쓰기와 AI 반주 생성을 결합하는 접근을 고민할 때 참고할 국내 최신 자료예요.",
+    limit: "현재 KCI 목록 정보만 확인되어 결과 수치는 요약하지 않았습니다."
+  },
+  {
+    id: "news-yna-20261228",
+    category: "news",
+    date: "2026-12-28",
+    titleKo: "양산부산대병원 행동발달센터 10주년…“발달장애 적기치료 중요”",
+    titleOrig: "",
+    authors: "이준영 기자",
+    source: "연합뉴스",
+    design: "국내 언론 기사 · 인터뷰",
+    url: "https://www.yna.co.kr/view/AKR20261228106900052",
+    doi: "",
+    tags: ["정책·복지", "자폐(ASD)"],
+    summary: "개소 10주년을 맞은 양산부산대병원 행동발달증진센터 김지훈 센터장이 ABA·언어·음악치료의 적기 치료 중요성과 인력·건보 미적용 현실, 의료·교육·복지 통합 모델 필요성을 강조했습니다.",
+    points: [
+      "현장에선 주 15~40시간 집중 치료가 권장되지만, 현실은 비용·인력 문제로 주 1~2회에 머무는 경우가 많습니다.",
+      "만 3세 이전 조기 진단·치료와 사설 기관의 검증된 치료 접근성 확대가 과제로 꼽혔습니다.",
+      "2025년 12월 복지부 통계 기준 경남 발달장애인은 2만 561명으로 영남권에서 가장 많습니다."
+    ],
+    clinical: "보호자 상담 시 가정·기관·학교 연계의 현실적 한계를 공감하고, 근거 기반 중재의 중요성을 설명할 때 참고하기 좋아요.",
+    limit: ""
+  },
+  {
+    id: "news-pnuh-symp-20261221",
+    category: "news",
+    date: "2026-12-21",
+    titleKo: "양산부산대병원 행동발달증진센터 10주년 심포지엄…성인 자폐 음악치료·예술 자립 조명",
+    titleOrig: "",
+    authors: "박원빈 기자",
+    source: "안티에이징뉴스",
+    design: "국내 행사 보도",
+    url: "https://medichacha.co.kr/View.aspx?No=4367641",
+    doi: "",
+    tags: ["자폐(ASD)", "정책·복지"],
+    summary: "‘함께, 더 넓은 세상으로’ 심포지엄에서 미국 뉴욕대 노도프-로빈스 음악치료센터장(잭 캔들러)이 성인 자폐인 음악치료 사례를 화상으로 발표하고, 예술 활동을 직업·자립으로 잇는 방안을 논의했습니다.",
+    points: [
+      "200여 명이 참석해 예술 작품 판매·전시·고용·라이선스 등 지속 가능한 직업 활로를 다뤘습니다.",
+      "성인기 이후에도 발달장애인이 꾸준히 지원받고 자기결정권을 행사할 지역사회 체계의 중요성이 강조됐습니다."
+    ],
+    clinical: "복지관에서 아동뿐 아니라 성인 발달장애인의 음악·예술 활동이 자기표현과 자립으로 이어지는 모델을 구상할 때 좋은 국내외 연결 사례예요.",
+    limit: ""
+  },
+  {
+    id: "news-severance-20261214",
+    category: "news",
+    date: "2026-12-14",
+    titleKo: "세브란스 민윤기치료센터 개소 1주년…자폐스펙트럼 아동·청소년 ‘MIND밴드’ 연주회",
+    titleOrig: "",
+    authors: "오상훈 기자",
+    source: "헬스조선",
+    design: "국내 보도",
+    url: "https://health.chosun.com/site/data/html_dir/2026/12/14/2026121401660.html",
+    doi: "",
+    tags: ["자폐(ASD)", "언어·사회성"],
+    summary: "방탄소년단 슈가의 기부로 문을 연 민윤기치료센터의 음악 기반 사회성 프로그램 수료 단원(‘MIND밴드’)이 8명에서 19명으로 늘어나 두 번째 연주회를 열었습니다.",
+    points: [
+      "또래와 합주하며 자신의 연주에 집중하고 상대 순서를 기다리며 호흡을 맞추는 사회성 훈련을 목표로 합니다.",
+      "국내 최초 발달장애 전문 연주단체 드림위드앙상블과 협연했으며, 수익금은 전액 환아 지원에 사용됩니다."
+    ],
+    clinical: "집단 합주 활동이 순서 지키기·호흡 맞추기·성취 경험으로 자연스럽게 이어진 국내 대표 병원-예술 연계 사례입니다.",
+    limit: ""
+  },
+  {
+    id: "news-benenzon-20261114",
+    category: "news",
+    date: "2026-11-14",
+    titleKo: "말이 닿지 않는 곳에서 음악이 치유할 때 (벨기에 Centre Benenzon)",
+    titleOrig: "When music heals where words fall short",
+    authors: "Cléon Angelo",
+    source: "Autonomia",
+    design: "해외 기획 기사",
+    url: "https://www.autonomia.org/en/article/when-music-heals-where-words-fall-short",
+    doi: "",
+    tags: ["자폐(ASD)", "감각처리"],
+    summary: "벨기에 스하르베이크의 비영리 센터(Centre Benenzon Belgique)가 자폐·실어증·지적장애·치매 등 언어 접근이 어려운 이들을 위해 소리·리듬·신체 기반의 비언어적 음악치료를 제공하는 방식을 소개합니다.",
+    points: [
+      "2010년 심리학자이자 음악치료사 Fabienne Cassiers가 설립해 언어치료를 보완하는 사람 중심 비언어 모델을 운영합니다.",
+      "개인·그룹 세션과 특수학교·병원·요양원 방문뿐 아니라 전문가 교육·슈퍼비전·번아웃 예방 과정도 진행합니다."
+    ],
+    clinical: "언어 지시가 통하지 않는 내담자와의 초기 라포 형성에서 소리·리듬·신체를 소통 매개로 삼는 비언어 접근의 해외 사례로 읽기 좋아요.",
+    limit: ""
+  }
+];
+
+const CAT_LABEL = {
+  intl: { text: "해외 논문", cls: "badge-intl" },
+  dom: { text: "국내 연구", cls: "badge-dom" },
+  news: { text: "관련 기사", cls: "badge-news" }
+};
+
+// Inline Lucide-style SVG icons (stroke = currentColor) so every icon renders on the public web.
+const ICON_PATHS = {
+  search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  bookmark: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
+  "check-circle": '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  pencil: '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/>',
+  repeat: '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>'
+};
+function icon(name, size) {
+  const s = size || 18;
+  return `<svg class="glyph" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:${s}px;height:${s}px">${ICON_PATHS[name] || ""}</svg>`;
+}
+
+let activeCat = "all";
+let activeTag = "all";
+let query = "";
+let currentItemId = null;
+
+function isSaved(id) { return localStorage.getItem("mt_save_" + id) === "1"; }
+function isRead(id) { return localStorage.getItem("mt_read_" + id) === "1"; }
+function getNote(id) { return localStorage.getItem("mt_note_" + id) || ""; }
+
+function toggleSave(id, ev) {
+  if (ev) ev.stopPropagation();
+  const next = isSaved(id) ? "0" : "1";
+  if (next === "1") localStorage.setItem("mt_save_" + id, "1");
+  else localStorage.removeItem("mt_save_" + id);
+  updateStats();
+  renderList();
+  if (currentItemId === id) {
+    const btn = document.getElementById("sheetSaveBtn");
+    if (btn) {
+      btn.classList.toggle("active-state", next === "1");
+      btn.innerHTML = `${icon("bookmark")}${next === "1" ? "저장됨" : "저장"}`;
+    }
+  }
+}
+
+function toggleRead(id) {
+  const next = isRead(id) ? "0" : "1";
+  if (next === "1") localStorage.setItem("mt_read_" + id, "1");
+  else localStorage.removeItem("mt_read_" + id);
+  updateStats();
+  renderList();
+  const btn = document.getElementById("sheetReadBtn");
+  if (btn) {
+    btn.classList.toggle("active-state", next === "1");
+    btn.innerHTML = `${icon("check-circle")}${next === "1" ? "읽음 완료" : "읽음 표시"}`;
+  }
+}
+
+function updateStats() {
+  document.getElementById("totalCount").textContent = ITEMS.length;
+  document.getElementById("stat-intl").textContent = ITEMS.filter(i => i.category === "intl").length;
+  document.getElementById("stat-dom").textContent = ITEMS.filter(i => i.category === "dom").length;
+  document.getElementById("stat-news").textContent = ITEMS.filter(i => i.category === "news").length;
+  document.getElementById("stat-saved").textContent = ITEMS.filter(i => isSaved(i.id)).length;
+  const readCount = ITEMS.filter(i => isRead(i.id)).length;
+  document.getElementById("readProgress").textContent = `읽음 ${readCount} / ${ITEMS.length}`;
+}
+
+function getFiltered() {
+  const q = query.trim().toLowerCase();
+  return ITEMS.filter(item => {
+    if (activeCat === "saved" && !isSaved(item.id)) return false;
+    if (activeCat !== "all" && activeCat !== "saved" && item.category !== activeCat) return false;
+    if (activeTag !== "all" && !item.tags.includes(activeTag)) return false;
+    if (q) {
+      const hay = [
+        item.titleKo, item.titleOrig, item.authors, item.source,
+        item.summary, item.clinical, item.tags.join(" ")
+      ].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[m]));
+}
+
+function renderList() {
+  const items = getFiltered();
+  const list = document.getElementById("cardList");
+  document.getElementById("resultCount").textContent = `${items.length}건 표시 중`;
+
+  if (!items.length) {
+    list.innerHTML = `<div class="empty">${
+      activeCat === "saved"
+        ? "아직 저장한 논문이나 기사가 없어요.<br>카드 오른쪽 위의 책갈피를 눌러 담아 두세요."
+        : "조건에 맞는 논문이나 기사가 없어요.<br>검색어나 주제 필터를 풀어 보세요."
+    }</div>`;
+    return;
+  }
+
+  list.innerHTML = items.map(item => {
+    const cat = CAT_LABEL[item.category];
+    const saved = isSaved(item.id);
+    const read = isRead(item.id);
+    const hasNote = getNote(item.id).trim().length > 0;
+    return `
+      <article class="card ${read ? "is-read" : ""}" data-id="${item.id}" tabindex="0" role="button" aria-label="${escapeHtml(item.titleKo)}">
+        <div class="card-head">
+          <div class="meta-left">
+            <span class="badge ${cat.cls}">${cat.text}</span>
+            <span class="card-date">${item.date}</span>
+            ${read ? '<span class="read-dot" title="읽음"></span>' : ""}
+          </div>
+          <button class="save-btn ${saved ? "saved" : ""}" type="button" data-save="${item.id}" aria-label="${saved ? "저장 해제" : "저장"}">
+            ${icon("bookmark")}
+          </button>
+        </div>
+        <h2 class="card-title">${escapeHtml(item.titleKo)}</h2>
+        <div class="card-source">${escapeHtml(item.source)} · ${escapeHtml(item.authors)}</div>
+        <p class="card-summary">${escapeHtml(item.summary)}</p>
+        <div class="card-foot">
+          <div class="tags">
+            ${item.tags.map(t => `<span class="mini-tag">${escapeHtml(t)}</span>`).join("")}
+          </div>
+          ${hasNote ? `<span class="note-indicator">${icon("pencil", 14)}메모 있음</span>` : ""}
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function openSheet(id) {
+  const item = ITEMS.find(i => i.id === id);
+  if (!item) return;
+  currentItemId = id;
+  const cat = CAT_LABEL[item.category];
+  const saved = isSaved(id);
+  const read = isRead(id);
+  const note = getNote(id);
+
+  document.getElementById("sheetBadges").innerHTML = `
+    <span class="badge ${cat.cls}">${cat.text}</span>
+    <span class="card-date">${item.date}</span>
+  `;
+
+  document.getElementById("sheetBody").innerHTML = `
+    <h2 class="sheet-title" id="sheetTitle">${escapeHtml(item.titleKo)}</h2>
+    ${item.titleOrig ? `<p class="sheet-orig">${escapeHtml(item.titleOrig)}</p>` : ""}
+
+    <div class="info-block">
+      <div class="info-row"><span class="info-label">저자</span><span class="info-val">${escapeHtml(item.authors)}</span></div>
+      <div class="info-row"><span class="info-label">출처</span><span class="info-val">${escapeHtml(item.source)}</span></div>
+      <div class="info-row"><span class="info-label">유형</span><span class="info-val">${escapeHtml(item.design)}</span></div>
+      ${item.doi ? `<div class="info-row"><span class="info-label">DOI</span><span class="info-val">${escapeHtml(item.doi)}</span></div>` : ""}
+    </div>
+
+    <section>
+      <h3 class="sec-title">한국어 핵심 정리</h3>
+      <p class="sec-text">${escapeHtml(item.summary)}</p>
+    </section>
+
+    <section>
+      <h3 class="sec-title">주요 내용</h3>
+      <ul class="sec-list">
+        ${item.points.map(p => `<li>${escapeHtml(p)}</li>`).join("")}
+      </ul>
+    </section>
+
+    ${item.clinical ? `
+    <section>
+      <h3 class="sec-title">임상 적용 포인트</h3>
+      <p class="sec-text">${escapeHtml(item.clinical)}</p>
+    </section>` : ""}
+
+    ${item.limit ? `
+    <section>
+      <h3 class="sec-title">한계 · 해석 시 유의점</h3>
+      <p class="sec-text" style="color: var(--quiet); font-size: 14px;">${escapeHtml(item.limit)}</p>
+    </section>` : ""}
+
+    <section>
+      <h3 class="sec-title">나만의 임상 메모</h3>
+      <textarea id="sheetMemo" class="memo-area" placeholder="치료실에서 적용해 볼 아이디어, 관련 내담자 메모 등을 적어 두세요.">${escapeHtml(note)}</textarea>
+      <div class="memo-hint">입력하면 이 브라우저(localStorage)에 바로 저장돼요.</div>
+    </section>
+
+    <div class="sheet-actions">
+      <button id="sheetSaveBtn" class="btn ${saved ? "active-state" : ""}" type="button">
+        ${icon("bookmark")}
+        ${saved ? "저장됨" : "저장"}
+      </button>
+      <button id="sheetReadBtn" class="btn ${read ? "active-state" : ""}" type="button">
+        ${icon("check-circle")}
+        ${read ? "읽음 완료" : "읽음 표시"}
+      </button>
+      <a class="btn btn-primary" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">
+        ${icon("link")}
+        원문·출처 열기
+      </a>
+    </div>
+  `;
+
+  document.getElementById("sheetSaveBtn").addEventListener("click", () => toggleSave(id));
+  document.getElementById("sheetReadBtn").addEventListener("click", () => toggleRead(id));
+  const memo = document.getElementById("sheetMemo");
+  memo.addEventListener("input", () => {
+    const val = memo.value;
+    if (val.trim()) localStorage.setItem("mt_note_" + id, val);
+    else localStorage.removeItem("mt_note_" + id);
+    renderList();
+  });
+
+  const bd = document.getElementById("backdrop");
+  bd.classList.add("open");
+  bd.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeSheet() {
+  const bd = document.getElementById("backdrop");
+  bd.classList.remove("open");
+  bd.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  currentItemId = null;
+}
+
+// Event bindings
+document.querySelectorAll("[data-cat]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeCat = btn.dataset.cat;
+    document.querySelectorAll("[data-cat]").forEach(b => b.classList.toggle("active", b === btn));
+    renderList();
+  });
+});
+
+document.querySelectorAll("[data-tag]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeTag = btn.dataset.tag;
+    document.querySelectorAll("[data-tag]").forEach(b => b.classList.toggle("active", b === btn));
+    renderList();
+  });
+});
+
+const searchInput = document.getElementById("searchInput");
+const searchClear = document.getElementById("searchClear");
+searchInput.addEventListener("input", () => {
+  query = searchInput.value;
+  searchClear.classList.toggle("visible", query.length > 0);
+  renderList();
+});
+searchClear.addEventListener("click", () => {
+  searchInput.value = "";
+  query = "";
+  searchClear.classList.remove("visible");
+  renderList();
+  searchInput.focus();
+});
+
+document.getElementById("cardList").addEventListener("click", e => {
+  const saveBtn = e.target.closest("[data-save]");
+  if (saveBtn) {
+    toggleSave(saveBtn.dataset.save, e);
+    return;
+  }
+  const card = e.target.closest("[data-id]");
+  if (card) openSheet(card.dataset.id);
+});
+document.getElementById("cardList").addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") {
+    const card = e.target.closest("[data-id]");
+    if (card) {
+      e.preventDefault();
+      openSheet(card.dataset.id);
+    }
+  }
+});
+
+document.getElementById("sheetClose").addEventListener("click", closeSheet);
+document.getElementById("backdrop").addEventListener("click", e => {
+  if (e.target.id === "backdrop") closeSheet();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && currentItemId) closeSheet();
+});
+
+updateStats();
+renderList();
+</script>
+</body>
+</html>
